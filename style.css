@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  --ink: #1d2420; --soft: #59645d; --line: #cfd6d1; --bg: #f3f5f3; --paper: #fff;
+  --green: #1f5a3c; --green-soft: #e3eee7; --red: #9b2c1f; --red-soft: #fbeae7;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.45 "Segoe UI", system-ui, sans-serif; }
+.top, main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.top { padding-top: 32px; padding-bottom: 20px; }
+h1 { margin: 0; font-size: 28px; line-height: 1.2; }
+.top p { margin: 4px 0 0; color: var(--soft); }
+main { padding-bottom: 48px; }
+
+.drop { display: block; padding: 44px 20px; text-align: center; cursor: pointer; background: var(--paper); border: 2px dashed #8fa397; border-radius: 8px; }
+.drop:hover, .drop.over { border-color: var(--green); background: var(--green-soft); }
+.drop:focus-within { outline: 3px solid var(--green); outline-offset: 2px; }
+.drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.drop span { display: block; overflow-wrap: anywhere; }
+.drop-main { font-size: 20px; font-weight: 600; color: var(--green); }
+.drop-sub { color: var(--soft); }
+.drop.loaded { padding: 14px 20px; text-align: left; border-style: solid; border-width: 1px; }
+.drop.loaded .drop-main { font-size: 17px; color: var(--ink); }
+
+.note { padding: 12px 14px; border-radius: 6px; background: var(--green-soft); color: #123f28; }
+.note strong { display: block; }
+.note ul { margin: 6px 0 0; padding-left: 20px; }
+.note.bad { background: var(--red-soft); color: var(--red); }
+#error { margin-top: 16px; }
+
+.work { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px; margin-top: 20px; align-items: start; }
+.panel { display: grid; gap: 18px; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 10px; }
+legend { padding: 0 0 6px; font-weight: 600; }
+.panel label { display: block; font-size: 15px; color: var(--soft); min-width: 0; }
+.panel input, .panel select { display: block; width: 100%; margin-top: 3px; padding: 9px 10px; font: inherit; font-size: 17px; color: var(--ink); background: var(--paper); border: 1px solid #98a59d; border-radius: 5px; }
+.panel :is(input, select, button):focus-visible { outline: 3px solid var(--green); outline-offset: 1px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hint { margin: 0; font-size: 15px; color: var(--soft); overflow-wrap: anywhere; }
+button { padding: 14px; font: inherit; font-size: 18px; font-weight: 600; color: #fff; background: var(--green); border: 0; border-radius: 6px; cursor: pointer; }
+button:hover { background: #174730; }
+button:disabled { background: #8b968f; cursor: not-allowed; }
+.panel button + .hint { margin-top: -10px; }
+
+.sheet { overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+th, td { padding: 5px 12px; text-align: right; white-space: nowrap; border-bottom: 1px solid #e6eae7; }
+th:first-child { text-align: left; }
+thead th { padding: 10px 12px; font-weight: 600; border-bottom: 2px solid var(--ink); }
+tbody th { font-weight: 400; }
+.sub > * { font-weight: 600; background: #f3f6f4; border-bottom: 1px solid #98a59d; }
+.grand > * { font-weight: 700; padding-block: 10px; background: var(--green-soft); border-bottom: 0; }
+.zero { color: #7b857f; }
+
+@media (max-width: 860px) {
+  .work { grid-template-columns: minmax(0, 1fr); }
+  th, td { padding-inline: 8px; }
+  tbody th, thead th:first-child { white-space: normal; min-width: 130px; }
+}
+
+footer { max-width: 1120px; margin: 0 auto; padding: 16px 20px 32px; font-size: 15px; color: var(--soft); border-top: 1px solid var(--line); }
+a { color: var(--green); }
+a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.text { max-width: 720px; padding-top: 28px; }
+.text h1 { margin-top: 20px; }
+.text h2 { margin: 28px 0 6px; font-size: 20px; }
+.text p { margin: 0; }

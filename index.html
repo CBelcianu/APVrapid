@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sortimentație APV</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Sortimentație APV</h1>
+  <p>Încarci CSV-ul, descarci sortimentația în Excel.</p>
+</header>
+
+<main>
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept=".csv,text/csv">
+    <span class="drop-main" id="drop-main">Alege fișierul CSV al APV-ului</span>
+    <span class="drop-sub" id="drop-sub">sau trage-l aici. Fișierul rămâne pe calculatorul tău.</span>
+  </label>
+  <div id="error" class="note bad" role="alert" hidden></div>
+
+  <div id="work" class="work" hidden>
+    <form class="panel" id="form" autocomplete="off">
+      <div id="status" class="note" role="status"></div>
+      <div id="unknown" hidden></div>
+
+      <fieldset>
+        <legend>Antet</legend>
+        <label>Ocol silvic <input name="ocol"></label>
+        <div class="row">
+          <label>Partida <input name="partida"></label>
+          <label>UP <input name="up"></label>
+        </div>
+        <label>u.a. <input name="ua"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Semnături</legend>
+        <label>Șef ocol <input name="sef" placeholder="ing. Nume Prenume"></label>
+        <label>Întocmit <input name="intocmit" placeholder="ing. Nume Prenume"></label>
+        <p class="hint">Numele se țin minte în acest browser.</p>
+      </fieldset>
+      <button type="submit" id="download">Descarcă Excel</button>
+      <p class="hint" id="filename"></p>
+    </form>
+
+    <section class="sheet" aria-label="Previzualizare Sortimente">
+      <table>
+        <thead>
+          <tr><th scope="col">Denumire produs</th><th scope="col">L.L.</th><th scope="col">Coaja</th><th scope="col">Lemn foc</th><th scope="col">Crăci</th><th scope="col">Total mc</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Proiect personal, nu este un software oficial Romsilva. <a href="despre.html">Despre și confidențialitate</a>
+</footer>
+
+<script src="vendor/exceljs.min.js"></script>
+<script src="core.js"></script>
+<script src="workbook.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
