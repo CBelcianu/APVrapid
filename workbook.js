@@ -4,11 +4,11 @@
   const FIRST_APV_ROW = 5;
   const M = 'medium', T = 'thin';
 
-  function put(ws, ref, value, { size, bold = false, h, v = 'bottom', wrap = false, nf, bd } = {}) {
+  function put(ws, ref, value, { size, bold = false, h, v = 'bottom', wrap = false, shrink = false, nf, bd } = {}) {
     const c = ws.getCell(ref);
     if (value !== undefined) c.value = value;
     c.font = { name: 'Calibri', size, bold };
-    c.alignment = { horizontal: h, vertical: v, wrapText: wrap };
+    c.alignment = { horizontal: h, vertical: v, wrapText: wrap, shrinkToFit: shrink };
     if (nf) c.numFmt = nf;
     if (bd) {
       const side = (s) => (s ? { style: s } : undefined);
@@ -79,6 +79,8 @@
     put(ws, 'D5', /^\d+$/.test(header.partida) ? Number(header.partida) : header.partida, { ...strong, h: 'right', nf: '0' });
     put(ws, 'D6', header.up, { ...strong, h: 'right' });
     put(ws, 'D7', header.ua, { ...strong, h: 'right' });
+    ws.mergeCells('E7:F7');
+    put(ws, 'E7', header.tratament, { size: 10, h: 'right', shrink: true });
     put(ws, 'G7', 'mc', { ...text, h: 'right' });
 
     const box = [M, M, M, M];

@@ -35,7 +35,7 @@
     J: 'Coaja (mc)', K: 'Lemn de foc total (mc)', L: 'Varfuri (mc)',
   };
   const CHECKS = { ll: 'Lemn de lucru (mc)', brut: 'Volum brut (mc)' };
-  const INFO = ['Ocol', 'Cod UP', 'Denumire APV', 'UA - denumire', 'Specia'];
+  const INFO = ['Ocol', 'Cod UP', 'Denumire APV', 'UA - denumire', 'Tratament', 'Specia'];
   const TOLERANCE = 0.05;
 
   const normalize = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -113,11 +113,13 @@
 
   function readHeader(rows) {
     const first = rows[0].info;
+    const distinct = (c) => [...new Set(rows.map((r) => r.info[c]))].filter(Boolean);
     return {
       ocol: first.Ocol.replace(/MANASTIREA CASIN/i, 'M. CAȘIN'),
       partida: (first['Denumire APV'].match(/^\s*(\d+)/) || ['', first['Denumire APV']])[1],
       up: toRoman(first['Cod UP']),
-      ua: joinPlots([...new Set(rows.map((r) => r.info['UA - denumire']))].filter(Boolean)),
+      ua: joinPlots(distinct('UA - denumire')),
+      tratament: distinct('Tratament').join('; '),
     };
   }
 
